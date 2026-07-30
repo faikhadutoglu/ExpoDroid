@@ -48,7 +48,7 @@ import sounddevice as sd
 
 from faster_whisper import WhisperModel
 from piper import PiperVoice
-
+from gpiozero import Button
 
 try:
     from google import genai
@@ -83,7 +83,11 @@ WLAN_CONNECT_TIMEOUT   = 15    # Sekunden fuer nmcli
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")  #hier api key
 GEMINI_MODEL = "gemini-3-flash-preview" #für 5 euro kann man damit ca 2k anfragen stellen, das sollte für die Messe reichen. Sonst auf "gemma3:1b" wechseln (kostenlos, aber langsamer und weniger intelligent).
 
+# ─────────────────────────────────────────────────────────────────────────────
+# PUSH TO TALK BUTTON
+# ─────────────────────────────────────────────────────────────────────────────
 
+button = Button(17, pull_up=True)
 # ─────────────────────────────────────────────────────────────────────────────
 #  KONFIGURATION
 # ─────────────────────────────────────────────────────────────────────────────
@@ -303,14 +307,11 @@ def _is_silent(chunk: np.ndarray, threshold: float = SILENCE_THRESH) -> bool:
 #  STT – Spracheingabe -> Text
 # ─────────────────────────────────────────────────────────────────────────────
 def listen() -> str:
-    print("🎙️  Bitte sprechen ...")
-    chunk_size   = int(SAMPLE_RATE * 0.5)
-    silent_limit = int(SILENCE_DURATION / 0.5)
-    max_blocks   = int(RECORD_SECONDS / 0.5)
+    print("🎙️  Aufnahme aktiv solange Knopf gedrückt ist")
+
+    chunk_size = int(SAMPLE_RATE * 0.5)
 
     audio_chunks = []
-    silent_count = 0
-    speaking     = False
 
     with sd.InputStream(
         samplerate=SAMPLE_RATE,
@@ -318,19 +319,13 @@ def listen() -> str:
         dtype="float32",
         blocksize=chunk_size,
     ) as stream:
-        for _ in range(max_blocks):
+
+        while button.is_pressed:
             chunk, _ = stream.read(chunk_size)
             chunk_1d = chunk[:, 0]
-            if not _is_silent(chunk_1d):
-                speaking     = True
-                silent_count = 0
-                audio_chunks.append(chunk_1d)
-            elif speaking:
-                silent_count += 1
-                audio_chunks.append(chunk_1d)
-                if silent_count >= silent_limit:
-                    break
+            audio_chunks.append(chunk_1d)
 
+    print("🛑 Aufnahme beendet")
     if not audio_chunks:
         return ""
 
