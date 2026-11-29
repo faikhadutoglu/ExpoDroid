@@ -1,21 +1,59 @@
-Droid Development Project
+# DUAL-E – der Messeroboter der DHBW
 
-🎯 Ziel
-Im 5. und 6. Semester entwickeln wir im Rahmen unserer Studienarbeit an der DHBW einen voll funktionsfähigen Droiden.
-Das Projekt wird nachhaltig weiterverwendet: zum Beispiel auf Messen, um Begeisterung für Technik und die praxisnahe Ausrichtung der DHBW zu wecken.
- 
+<p align="center">
+  <img src="bilder/dual-e.jpg" alt="DUAL-E, der Messeroboter" width="420">
+</p>
 
- Befehle für Git
- cd ~/Desktop/ExpoDroid
- 
- git status
+DUAL-E ist ein Roboter für Hochschulmessen. Er fährt über den Stand, winkt, schaut Besucher an
+und **beantwortet Fragen zum dualen Studium an der DHBW** – mit eigener Stimme.
 
- git pull
- 
+Entstanden ist er als Studienarbeit im 5. und 6. Semester an der DHBW.
 
-Titel:
-Konzeption, Entwicklung und Realisierung eines mechatronischen Roboters zur Demonstration auf Hochschulmessen
+## Was DUAL-E kann
 
+- 🗣️ **Zuhören und sprechen:** Knopf drücken, Frage stellen – DUAL-E antwortet laut.
+- 🧠 **Antworten mit KI:** mit Internet über eine Cloud-KI (Google Gemini), ohne Internet über eine **lokale KI direkt auf dem Roboter**. Er bleibt also auch ohne WLAN gesprächig.
+- 📚 **Wissen über die DHBW:** Offline sucht er in einer kleinen Wissensdatenbank die passenden Fakten heraus und gibt sie der KI mit (eine einfache Form von RAG). So erfindet er nichts, sondern erzählt, was wirklich stimmt.
+- 🎮 **Fernsteuerung per Handy:** Der Roboter öffnet ein eigenes WLAN. Im Browser erscheint ein Joystick zum Fahren.
+- 👋 **Arme, Hände und Kopf bewegen:** Er winkt, öffnet und schließt die Klammern an den Fingern und dreht den Kopf.
+- 👀 **Augen auf dem Display:** Die Augen folgen per Kamera dem Gesicht des Besuchers.
+- 🛑 **Sicherheit:** Ultraschall-Sensoren erkennen Hindernisse, eine Notbremse stoppt ihn.
 
-Beschreibung:
-Im Rahmen dieser Studienarbeit wird ein funktionsfähiger mechatronischer Roboter konzipiert, entwickelt und realisiert, dessen Einsatz vorrangig der Demonstration auf Hochschulmessen dient. Ziel ist die systematische Integration konstruktiver, informationstechnischer und fertigungstechnischer Disziplinen in ein interdisziplinäres Gesamtsystem. Der entwickelte Demonstrator veranschaulicht die kombinierte Anwendung von Methoden des Systems Engineering, der hardwarenahen Programmierung sowie der additiven Fertigung und zeigt deren Synergiepotenziale auf. Als Begeisterungsobjekt soll er potenzielle neue Studierende faszinieren und Aufmerksamkeit auf die DHBW lenken.
+## So beantwortet DUAL-E eine Frage
+
+```
+Besucher spricht  →  Sprache wird zu Text  →  Internet da?
+                                                ├─ ja:   Cloud-KI (Gemini) antwortet
+                                                └─ nein: passende DHBW-Fakten suchen
+                                                         → lokale KI antwortet damit
+                  →  Text wird zu Sprache  →  DUAL-E spricht
+```
+
+Ob Internet da ist, prüft er vor jeder Frage neu. Fällt das WLAN auf der Messe aus, wechselt er von selbst auf die lokale KI.
+
+## Technik
+
+| Bereich | Verwendet |
+|---|---|
+| Gehirn | Raspberry Pi 5 (Python) |
+| Fahren, Arme, Kopf | ESP32 (C++, PlatformIO), Servos, Motortreiber BTS7960 |
+| Sprache → Text | faster-whisper |
+| Text → Sprache | Piper (deutsche Stimme) |
+| KI online / offline | Google Gemini / Ollama mit Gemma 3 (1B) |
+| Augen | Python mit OpenCV, MediaPipe, Pygame |
+| Gehäuse | CAD und 3D-Druck |
+
+## Ordner
+
+| Ordner | Inhalt |
+|---|---|
+| [`Code/AI_Expodroide`](Code/AI_Expodroide) | Sprach-KI (`ki_api.py`) und Wissensdatenbank (`wissen.json`) |
+| [`Code`](Code) | Augen (`Augen.py`) |
+| [`drivecontrol-main WLAN`](drivecontrol-main%20WLAN) | Fahren und Bewegungen mit Fernsteuerung übers WLAN (aktuelle Version) |
+| [`drivecontrol-main`](drivecontrol-main) | Ältere Fahrsteuerung ohne WLAN |
+| [`Documentation`](Documentation) | Schaltpläne, Ablaufdiagramme, Datenblätter, [Bedienungsanleitung](Documentation/sonstige/Bedienungsanleitung_Expo%20Droid.pdf) |
+| [`Studienarbeit`](Studienarbeit), [`Studienarbeit_2`](Studienarbeit_2) | Die beiden schriftlichen Studienarbeiten (LaTeX) |
+
+## Team
+
+Faik Hadutoglu, Angus Bach, Hai Nam Nguyen, Simon Steiger – DHBW
