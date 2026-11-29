@@ -14,7 +14,9 @@ Entstanden ist er als Studienarbeit im 5. und 6. Semester an der DHBW.
 - 🗣️ **Zuhören und sprechen:** Knopf drücken, Frage stellen – DUAL-E antwortet laut.
 - 🧠 **Antworten mit KI:** mit Internet über eine Cloud-KI (Google Gemini), ohne Internet über eine **lokale KI direkt auf dem Roboter**. Er bleibt also auch ohne WLAN gesprächig.
 - 📚 **Wissen über die DHBW:** Offline sucht er in einer kleinen Wissensdatenbank die passenden Fakten heraus und gibt sie der KI mit (eine einfache Form von RAG). So erfindet er nichts, sondern erzählt, was wirklich stimmt.
-- 🎮 **Fernsteuerung per Handy:** Der Roboter öffnet ein eigenes WLAN. Im Browser erscheint ein Joystick zum Fahren.
+- 🎮 **Zwei Arten der Steuerung:**
+  - mit einer **RC-Fernsteuerung** (wie bei einem Modellauto): fahren und winken
+  - **per Handy:** Der Roboter öffnet ein eigenes WLAN, im Browser erscheint ein Joystick.
 - 👋 **Arme, Hände und Kopf bewegen:** Er winkt, öffnet und schließt die Klammern an den Fingern und dreht den Kopf.
 - 👀 **Augen auf dem Display:** Die Augen folgen per Kamera dem Gesicht des Besuchers.
 - 🛑 **Sicherheit:** Ultraschall-Sensoren erkennen Hindernisse, eine Notbremse stoppt ihn.
@@ -37,6 +39,7 @@ Ob Internet da ist, prüft er vor jeder Frage neu. Fällt das WLAN auf der Messe
 |---|---|
 | Gehirn | Raspberry Pi 5 (Python) |
 | Fahren, Arme, Kopf | ESP32 (C++, PlatformIO), Servos, Motortreiber BTS7960 |
+| Fernsteuerung | RC-Sender mit Spektrum-Empfänger AR637T, oder Handy über WLAN |
 | Sprache → Text | faster-whisper |
 | Text → Sprache | Piper (deutsche Stimme) |
 | KI online / offline | Google Gemini / Ollama mit Gemma 3 (1B) |
@@ -49,8 +52,8 @@ Ob Internet da ist, prüft er vor jeder Frage neu. Fällt das WLAN auf der Messe
 |---|---|
 | [`Code/AI_Expodroide`](Code/AI_Expodroide) | Sprach-KI (`ki_api.py`) und Wissensdatenbank (`wissen.json`) |
 | [`Code`](Code) | Augen (`Augen.py`) |
-| [`drivecontrol-main WLAN`](drivecontrol-main%20WLAN) | Fahren und Bewegungen mit Fernsteuerung übers WLAN (aktuelle Version) |
-| [`drivecontrol-main`](drivecontrol-main) | Ältere Fahrsteuerung ohne WLAN |
+| [`drivecontrol-main`](drivecontrol-main) | Fahren und Winken mit RC-Fernsteuerung, inklusive Ultraschall und Notbremse |
+| [`drivecontrol-main WLAN`](drivecontrol-main%20WLAN) | Fahren, Winken und Kopf drehen per Handy übers WLAN |
 | [`Documentation`](Documentation) | Schaltpläne, Ablaufdiagramme, Datenblätter, [Bedienungsanleitung](Documentation/sonstige/Bedienungsanleitung_Expo%20Droid.pdf) |
 | [`Studienarbeit`](Studienarbeit), [`Studienarbeit_2`](Studienarbeit_2) | Die beiden schriftlichen Studienarbeiten (LaTeX) |
 
